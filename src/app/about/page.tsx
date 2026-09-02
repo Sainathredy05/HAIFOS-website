@@ -10,7 +10,7 @@ import storyImg from '@/images/Research and Advocacy/Copy of IMG-20231014-WA0034
 import team1 from '@/images/Team picture/Arvind.jpg';
 import team2 from '@/images/Team picture/Naresh.jpeg';
 import team3 from '@/images/Team picture/Atharva New.jpg';
-import team4 from '@/images/Team picture/Aarti.jpeg';
+import team4 from '@/images/Team picture/director.png';
 import team5 from '@/images/Team picture/Amisha.jpg';
 import team6 from '@/images/Team picture/Vishnu Priya.jpg';
 import team7 from '@/images/Team picture/Abhishek.jpg';

@@ -1,9 +1,17 @@
-﻿export interface Intern {
+﻿import type { StaticImageData } from 'next/image';
+import mrinaliniImg from '@/app/interns/Images/Mrinalini Bondyopadhyay.jpeg';
+import mythreyeeImg from '@/app/interns/Images/Murugeshan Mythreyee .jpg';
+import shriramImg from '@/app/interns/Images/Shriram Singh.jpg';
+import rehanaImg from '@/app/interns/Images/Hakeem Rehana .jpg';
+import vishnuImg from '@/app/interns/Images/VishnuVardhan Japathi.jpg';
+import sphoortyImg from '@/app/interns/Images/Sphoorty kamble .jpg';
+
+export interface Intern {
   id: string;
   name: string;
   role: string;
   college: string;
-  image: string;
+  image: StaticImageData | string;
   intake: string;
   isBestPerformer?: boolean;
 }
@@ -15,7 +23,7 @@ export const internsData: Intern[] = [
     name: 'Mrinalini Bondyopadhyay',
     role: 'Data Analyst',
     college: 'Indian Institute of Technology, Hyderabad',
-    image: '/interns/mrinalini-bondyopadhyay.jpeg',
+    image: mrinaliniImg,
     intake: 'Summer 2026',
     isBestPerformer: true,
   },
@@ -24,7 +32,7 @@ export const internsData: Intern[] = [
     name: 'Murugeshan Mythreyee',
     role: 'Design Intern',
     college: 'Annamacharya Institute of Technology and Sciences',
-    image: '/interns/murugeshan-mythreyee.jpg',
+    image: mythreyeeImg,
     intake: 'Summer 2026',
     isBestPerformer: true,
   },
@@ -35,7 +43,7 @@ export const internsData: Intern[] = [
     name: 'Shriram Singh',
     role: 'Research Analyst',
     college: 'Indian Institute of Technology, Guwahati',
-    image: '/interns/shriram-singh.jpg',
+    image: shriramImg,
     intake: 'Summer 2026',
     isBestPerformer: false,
   },
@@ -44,7 +52,7 @@ export const internsData: Intern[] = [
     name: 'Hakeem Rehana',
     role: 'HR',
     college: 'Sri Venkateswara College of Engineering',
-    image: '/interns/hakeem-rehana.jpg',
+    image: rehanaImg,
     intake: 'Summer 2026',
     isBestPerformer: false,
   },
@@ -53,7 +61,7 @@ export const internsData: Intern[] = [
     name: 'Japathi Vishnuvardhan',
     role: 'Design Intern',
     college: 'JNTU Hyderabad',
-    image: '/interns/vishnuvardhan-japathi.jpg',
+    image: vishnuImg,
     intake: 'Summer 2026',
     isBestPerformer: false,
   },
@@ -62,7 +70,7 @@ export const internsData: Intern[] = [
     name: 'Sphoorty Kamble',
     role: 'Design Intern',
     college: 'ACE Engineering College',
-    image: '/interns/sphoorty-kamble.jpg',
+    image: sphoortyImg,
     intake: 'Summer 2026',
     isBestPerformer: false,
   },

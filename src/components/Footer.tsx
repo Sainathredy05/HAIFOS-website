@@ -81,6 +81,7 @@ export default function Footer() {
                 { label: 'Donate Now', href: '/donate' },
                 { label: 'Volunteer', href: '/get-involved#volunteer' },
                 { label: 'Partner With Us', href: '/get-involved#partner' },
+                { label: 'Interns & Performers', href: '/get-involved/interns' },
                 { label: 'Research Units', href: '/programs#research' },
                 { label: 'Rural Centers', href: '/programs#centers' },
               ].map((link) => (

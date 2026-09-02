@@ -35,6 +35,7 @@ const navLinks = [
       { label: 'Volunteer', href: '/get-involved#volunteer' },
       { label: 'Partner', href: '/get-involved#partner' },
       { label: 'Career', href: '/get-involved#career' },
+      { label: 'Interns', href: '/get-involved/interns' },
     ]
   },
   { label: 'Contact', href: '/contact' },

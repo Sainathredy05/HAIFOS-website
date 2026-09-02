@@ -272,6 +272,35 @@ export default function GetInvolvedPage() {
         </div>
       </section>
 
+      {/* ━━━ INTERNSHIP PROGRAM ━━━ */}
+      <section id="interns" className="section-padding bg-white border-t border-gray-100">
+        <div className="max-w-6xl mx-auto">
+          <div className="bg-gradient-to-r from-primary to-[#12406a] rounded-3xl p-8 sm:p-12 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-pale-green mb-3 block">Student Opportunities</span>
+              <h2 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">HAIFOS Internship Program</h2>
+              <p className="text-white/80 text-base leading-relaxed mb-6">
+                Work alongside researchers and practitioners solving real-world challenges in AI, cybersecurity, and rural digital empowerment. Meet our brilliant student contributors and star performers.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/get-involved/interns" className="bg-white text-primary hover:bg-pale-green hover:text-[#0F2540] transition-all font-bold px-8 py-3.5 rounded-xl text-sm shadow-md inline-flex items-center gap-2">
+                  <span>View Interns & Best Performers</span>
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+            <div className="w-full lg:w-auto flex-shrink-0 flex items-center justify-center">
+              <div className="w-36 h-36 rounded-2xl bg-white/10 border border-white/20 flex flex-col items-center justify-center text-center p-4 backdrop-blur-sm">
+                <span className="text-4xl">⭐</span>
+                <span className="text-xs font-black uppercase tracking-wider text-pale-green mt-2">Top Performers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ━━━ CAREERS ━━━ */}
       <section id="career" className="section-padding bg-soft-grey">
         <div className="max-w-5xl mx-auto">

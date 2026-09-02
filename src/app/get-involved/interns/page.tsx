@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
@@ -6,12 +6,10 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { internsData, Intern } from '@/data/interns';
 
-// Component to handle intern avatar gracefully
-function InternAvatar({ name, image, isBestPerformer }: { name: string; image: string; isBestPerformer?: boolean }) {
+function InternCard({ intern, isHighlight = false }: { intern: Intern; isHighlight?: boolean }) {
   const [imgError, setImgError] = useState(false);
 
-  // Generate initials
-  const initials = name
+  const initials = intern.name
     .split(' ')
     .map((part) => part[0])
     .filter(Boolean)
@@ -20,23 +18,35 @@ function InternAvatar({ name, image, isBestPerformer }: { name: string; image: s
     .toUpperCase();
 
   return (
-    <div className="relative w-32 h-32 mx-auto mb-5">
-      <div
-        className={`w-full h-full rounded-full overflow-hidden border-4 transition-all duration-300 ${
-          isBestPerformer
-            ? 'border-amber-400 shadow-lg shadow-amber-500/20 group-hover:scale-105'
-            : 'border-white shadow-md group-hover:border-primary group-hover:scale-105'
-        }`}
-      >
-        {!imgError && image ? (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className={`group relative bg-white rounded-3xl p-6 sm:p-7 flex flex-col items-center text-center transition-all duration-300 ${
+        isHighlight
+          ? 'border-2 border-amber-300 shadow-xl shadow-amber-500/10 hover:shadow-2xl hover:shadow-amber-500/20 hover:-translate-y-1'
+          : 'border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary/30 hover:-translate-y-1'
+      }`}
+    >
+      {/* Best Intern Badge */}
+      {intern.isBestPerformer && (
+        <div className="absolute top-4 right-4 z-10">
+          <span className="bg-amber-400 text-amber-950 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <span>⭐</span> Best Intern
+          </span>
+        </div>
+      )}
+
+      {/* 1. PHOTO */}
+      <div className="relative w-36 h-36 sm:w-40 sm:h-40 rounded-2xl overflow-hidden mb-5 bg-gray-100 shadow-md transition-all duration-300 group-hover:scale-105">
+        {!imgError && intern.image ? (
           <Image
-            src={image}
-            alt={name}
-            width={160}
-            height={160}
-            className="w-full h-full object-cover object-center"
+            src={intern.image}
+            alt={intern.name}
+            fill
+            className="object-cover object-top"
+            sizes="(max-width: 768px) 160px, 180px"
             onError={() => setImgError(true)}
-            unoptimized
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-primary to-[#0F2540] flex items-center justify-center text-white font-black text-2xl">
@@ -45,37 +55,57 @@ function InternAvatar({ name, image, isBestPerformer }: { name: string; image: s
         )}
       </div>
 
-      {isBestPerformer && (
-        <div
-          className="absolute -bottom-2 -right-1 bg-amber-400 text-amber-950 p-1.5 rounded-full shadow-md border-2 border-white"
-          title="Best Performer"
-        >
-          <svg className="w-5 h-5 fill-current" viewBox="0 0 20 20">
-            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+      {/* 2. NAME */}
+      <h3 className="font-black text-xl text-gray-900 mb-1.5 group-hover:text-primary transition-colors">
+        {intern.name}
+      </h3>
+
+      {/* 3. ROLE */}
+      <div className="mb-3">
+        <span className="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-wide">
+          {intern.role}
+        </span>
+      </div>
+
+      {/* 4. COLLEGE */}
+      <div className="w-full pt-3 border-t border-gray-100 flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-600 mb-3">
+        <svg className="w-4 h-4 text-primary/70 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M12 14l9-5-9-5-9 5 9 5z" />
+          <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
+        </svg>
+        <span className="line-clamp-2">{intern.college}</span>
+      </div>
+
+      {/* 5. INTAKE */}
+      <div className="mt-auto w-full pt-2 flex items-center justify-center">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-gray-500 bg-soft-grey px-3 py-1.5 rounded-lg border border-gray-200">
+          <svg className="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-        </div>
-      )}
-    </div>
+          Intake: <span className="text-gray-900 font-black">{intern.intake}</span>
+        </span>
+      </div>
+    </motion.div>
   );
 }
 
 export default function InternsPage() {
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Extract best performers
-  const bestPerformers = useMemo(() => {
+  // 1. Best Interns
+  const bestInterns = useMemo(() => {
     return internsData.filter((intern) => intern.isBestPerformer);
   }, []);
 
-  // Filter all interns based on live search
+  // 2. All Interns (filtered by live search)
   const filteredAllInterns = useMemo(() => {
     if (!searchQuery.trim()) return internsData;
-    const query = searchQuery.toLowerCase();
+    const q = searchQuery.toLowerCase();
     return internsData.filter(
       (intern) =>
-        intern.name.toLowerCase().includes(query) ||
-        intern.college.toLowerCase().includes(query) ||
-        intern.role.toLowerCase().includes(query)
+        intern.name.toLowerCase().includes(q) ||
+        intern.role.toLowerCase().includes(q) ||
+        intern.college.toLowerCase().includes(q)
     );
   }, [searchQuery]);
 
@@ -83,12 +113,11 @@ export default function InternsPage() {
     <div className="bg-white min-h-screen">
       {/* ━━━ HERO SECTION ━━━ */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-24 bg-gradient-to-b from-[#0F2540] via-primary to-[#0e3b63] text-white overflow-hidden">
-        {/* Background decorative circles */}
         <div className="absolute top-1/4 -right-20 w-96 h-96 bg-pale-green/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-primary-dark/40 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-          {/* Breadcrumb */}
+          {/* Breadcrumbs */}
           <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-white/60 mb-6">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
@@ -104,7 +133,7 @@ export default function InternsPage() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-pale-green text-xs font-black uppercase tracking-widest mb-6 border border-white/10">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              Empowering Next-Gen Talent
+              HAIFOS Student Innovators
             </span>
 
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight mb-6 leading-tight">
@@ -112,109 +141,64 @@ export default function InternsPage() {
             </h1>
 
             <p className="text-white/80 text-lg md:text-xl max-w-3xl mx-auto font-medium leading-relaxed mb-10">
-              Celebrating dedicated students and young researchers from leading institutions who contribute their passion, curiosity, and technical skill to advance HAIFOS&apos;s digital inclusion and research initiatives.
+              Celebrating bright students from premier institutions who drive digital innovation, research, and community impact with HAIFOS.
             </p>
 
-            {/* Jump links */}
+            {/* Quick jump navigation */}
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-bold">
               <a
-                href="#best-performers"
+                href="#best-interns"
                 className="bg-amber-400 hover:bg-amber-300 text-amber-950 px-6 py-3 rounded-full transition-all duration-300 shadow-lg shadow-amber-400/25 flex items-center gap-2"
               >
-                <span>⭐ Best Performers</span>
+                <span>⭐ Best Interns</span>
               </a>
               <a
-                href="#all-interns"
+                href="#list-of-interns"
                 className="bg-white/15 hover:bg-white/25 text-white border border-white/20 px-6 py-3 rounded-full transition-all duration-300 backdrop-blur-md flex items-center gap-2"
               >
-                <span>👥 All Interns ({internsData.length})</span>
+                <span>👥 List of Interns ({internsData.length})</span>
               </a>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ━━━ SECTION 1: BEST PERFORMERS ━━━ */}
-      <section id="best-performers" className="section-padding bg-gradient-to-b from-amber-50/40 via-white to-soft-grey relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+      {/* ━━━ SECTION 1: BEST INTERNS ━━━ */}
+      <section id="best-interns" className="section-padding bg-gradient-to-b from-amber-50/40 via-white to-soft-grey relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300/60 text-amber-800 text-xs font-black uppercase tracking-widest mb-4">
               <span>⭐</span> Hall of Fame
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-4 tracking-tight">
-              Best Performers
+              Best Interns
             </h2>
             <p className="text-text-muted text-base sm:text-lg max-w-2xl mx-auto">
-              Recognizing interns who demonstrated exceptional dedication, leadership, and outstanding excellence during their internship at HAIFOS.
+              Recognizing interns who demonstrated outstanding performance, dedication, and impactful contributions during their tenure.
             </p>
           </div>
 
-          {/* Best Performers Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {bestPerformers.map((intern, idx) => (
-              <motion.div
-                key={intern.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                viewport={{ once: true }}
-                className="group relative bg-white rounded-3xl p-8 border-2 border-amber-300 shadow-xl shadow-amber-500/5 hover:shadow-2xl hover:shadow-amber-500/15 transition-all duration-300 flex flex-col items-center text-center overflow-hidden"
-              >
-                {/* Top ribbon badge */}
-                <div className="absolute top-4 right-4">
-                  <span className="bg-amber-100 text-amber-800 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-amber-300/60">
-                    ★ Best Performer
-                  </span>
-                </div>
-
-                {/* Avatar with fallback */}
-                <InternAvatar
-                  name={intern.name}
-                  image={intern.image}
-                  isBestPerformer={true}
-                />
-
-                {/* Intern Info */}
-                <h3 className="font-black text-xl text-gray-900 mb-1.5 group-hover:text-primary transition-colors">
-                  {intern.name}
-                </h3>
-
-                <p className="text-primary font-bold text-sm mb-4 leading-snug">
-                  {intern.role}
-                </p>
-
-                {/* College Info */}
-                <div className="mt-auto w-full pt-4 border-t border-gray-100 flex items-center justify-center gap-2 text-xs font-semibold text-gray-600">
-                  <svg className="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path d="M12 14l9-5-9-5-9 5 9 5z" />
-                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
-                  </svg>
-                  <span>{intern.college}</span>
-                </div>
-
-                {intern.awardTitle && (
-                  <div className="mt-3 w-full bg-amber-50 text-amber-900 text-[11px] font-bold py-1.5 px-3 rounded-lg border border-amber-200/80">
-                    {intern.awardTitle}
-                  </div>
-                )}
-              </motion.div>
+          {/* Grid of Best Interns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            {bestInterns.map((intern) => (
+              <InternCard key={intern.id} intern={intern} isHighlight={true} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ━━━ SECTION 2: ALL INTERNS ━━━ */}
-      <section id="all-interns" className="section-padding bg-white relative">
+      {/* ━━━ SECTION 2: LIST OF INTERNS ━━━ */}
+      <section id="list-of-interns" className="section-padding bg-white relative">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-black uppercase tracking-widest mb-4">
               <span>👥</span> Directory
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-4 tracking-tight">
-              All Interns
+              List of Interns
             </h2>
             <p className="text-text-muted text-base sm:text-lg max-w-2xl mx-auto mb-8">
-              Explore the complete roster of energetic learners who have partnered with HAIFOS across various technical and community research domains.
+              Explore our complete cohort of talented interns contributing across analytics, design, research, and operations.
             </p>
 
             {/* Live Search Bar */}
@@ -224,7 +208,7 @@ export default function InternsPage() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by name, college, or role..."
+                  placeholder="Search by name, role, or college..."
                   className="w-full bg-soft-grey border border-gray-200 focus:border-primary focus:bg-white text-gray-900 text-sm font-medium rounded-2xl pl-12 pr-10 py-3.5 outline-none transition-all shadow-sm"
                 />
                 <div className="absolute left-4 text-gray-400 pointer-events-none">
@@ -260,52 +244,11 @@ export default function InternsPage() {
             </div>
           </div>
 
-          {/* All Interns Grid */}
+          {/* List of Interns Grid */}
           {filteredAllInterns.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {filteredAllInterns.map((intern, idx) => (
-                <motion.div
-                  key={intern.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: (idx % 4) * 0.08 }}
-                  viewport={{ once: true }}
-                  className="group bg-white rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary/30 transition-all duration-300 flex flex-col items-center text-center relative"
-                >
-                  {intern.isBestPerformer && (
-                    <div className="absolute top-3.5 right-3.5">
-                      <span className="bg-amber-100 text-amber-800 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border border-amber-300">
-                        ⭐ Top Performer
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Avatar with fallback */}
-                  <InternAvatar
-                    name={intern.name}
-                    image={intern.image}
-                    isBestPerformer={intern.isBestPerformer}
-                  />
-
-                  {/* Name */}
-                  <h3 className="font-black text-lg text-gray-900 mb-1 group-hover:text-primary transition-colors">
-                    {intern.name}
-                  </h3>
-
-                  {/* Role */}
-                  <p className="text-primary font-bold text-xs mb-4 leading-snug">
-                    {intern.role}
-                  </p>
-
-                  {/* College */}
-                  <div className="mt-auto w-full pt-3.5 border-t border-gray-100 flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-600">
-                    <svg className="w-4 h-4 text-primary/70 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path d="M12 14l9-5-9-5-9 5 9 5z" />
-                      <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
-                    </svg>
-                    <span>{intern.college}</span>
-                  </div>
-                </motion.div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              {filteredAllInterns.map((intern) => (
+                <InternCard key={intern.id} intern={intern} isHighlight={intern.isBestPerformer} />
               ))}
             </div>
           ) : (
@@ -317,7 +260,7 @@ export default function InternsPage() {
               </div>
               <h3 className="text-lg font-black text-gray-900 mb-2">No interns found</h3>
               <p className="text-text-muted text-sm mb-6">
-                No intern matches &ldquo;{searchQuery}&rdquo;. Try another name, college, or role.
+                No intern matches &ldquo;{searchQuery}&rdquo;. Try another name, role, or college.
               </p>
               <button
                 onClick={() => setSearchQuery('')}

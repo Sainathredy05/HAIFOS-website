@@ -1,4 +1,4 @@
-﻿import type { StaticImageData } from 'next/image';
+import type { StaticImageData } from 'next/image';
 import mrinaliniImg from '@/app/interns/Images/Mrinalini Bondyopadhyay.jpeg';
 import mythreyeeImg from '@/app/interns/Images/Murugeshan Mythreyee .jpg';
 import shriramImg from '@/app/interns/Images/Shriram Singh.jpg';
@@ -60,7 +60,7 @@ export const internsData: Intern[] = [
     id: 'intern-3',
     name: 'Japathi Vishnuvardhan',
     role: 'Design Intern',
-    college: 'JNTU Hyderabad',
+    college: 'ACE Engineering College',
     image: vishnuImg,
     intake: 'Summer 2026',
     isBestPerformer: false,

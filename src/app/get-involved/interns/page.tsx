@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { internsData, Intern } from '@/data/interns';
+import heroCoverImg from '@/images/Digital literacy_Workshop/IMG_20250621_162252.jpg';
 
 function InternCard({ intern, isHighlight = false }: { intern: Intern; isHighlight?: boolean }) {
   const [imgError, setImgError] = useState(false);
@@ -111,14 +112,20 @@ export default function InternsPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      {/* ━━━ HERO SECTION ━━━ */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-24 bg-gradient-to-b from-[#0F2540] via-primary to-[#0e3b63] text-white overflow-hidden">
-        <div className="absolute top-1/4 -right-20 w-96 h-96 bg-pale-green/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-primary-dark/40 rounded-full blur-3xl pointer-events-none" />
+      {/* ━━━ HERO / COVER SECTION ━━━ */}
+      <section className="relative h-[62vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+        <Image
+          src={heroCoverImg}
+          alt="HAIFOS Interns and Innovators Cover"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0F2540]/80 via-primary/75 to-[#0F2540]/90" />
 
-        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-16">
           {/* Breadcrumbs */}
-          <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-white/60 mb-6">
+          <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-white/70 mb-5">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <Link href="/get-involved" className="hover:text-white transition-colors">Get Involved</Link>
@@ -131,30 +138,30 @@ export default function InternsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-pale-green text-xs font-black uppercase tracking-widest mb-6 border border-white/10">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-pale-green text-xs font-black uppercase tracking-widest mb-6 border border-white/15">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               HAIFOS Student Innovators
             </span>
 
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white tracking-tight mb-5 leading-tight">
               Our Interns & <span className="text-pale-green">Innovators</span>
             </h1>
 
-            <p className="text-white/80 text-lg md:text-xl max-w-3xl mx-auto font-medium leading-relaxed mb-10">
-              Celebrating bright students from premier institutions who drive digital innovation, research, and community impact with HAIFOS.
+            <p className="text-white/85 text-base sm:text-lg md:text-xl max-w-3xl mx-auto font-medium leading-relaxed mb-8">
+              Celebrating dedicated students from premier institutions who drive digital innovation, research, and community impact with HAIFOS.
             </p>
 
             {/* Quick jump navigation */}
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-bold">
               <a
                 href="#best-interns"
-                className="bg-amber-400 hover:bg-amber-300 text-amber-950 px-6 py-3 rounded-full transition-all duration-300 shadow-lg shadow-amber-400/25 flex items-center gap-2"
+                className="bg-amber-400 hover:bg-amber-300 text-amber-950 px-7 py-3 rounded-full transition-all duration-300 shadow-lg shadow-amber-400/25 flex items-center gap-2 font-black"
               >
                 <span>⭐ Best Interns</span>
               </a>
               <a
                 href="#list-of-interns"
-                className="bg-white/15 hover:bg-white/25 text-white border border-white/20 px-6 py-3 rounded-full transition-all duration-300 backdrop-blur-md flex items-center gap-2"
+                className="bg-white/15 hover:bg-white/25 text-white border border-white/25 px-7 py-3 rounded-full transition-all duration-300 backdrop-blur-md flex items-center gap-2"
               >
                 <span>👥 List of Interns ({internsData.length})</span>
               </a>

@@ -11,16 +11,14 @@ import storyImg from '@/images/Digital literacy_Workshop/IMG_20250621_162706.jpg
 import schoolImg from '@/images/School/IMG_20231125_180155.jpg';
 import communityImg from '@/images/Community_Digital Learning Center/IMG-20260211-WA0008.jpg';
 
-import partner1 from '@/images/Partners/IITH.png';
 import partner2 from '@/images/Partners/joyOfReading.png';
-import partner3 from '@/images/Partners/ignis.png';
 import partner4 from '@/images/Partners/mysamar-logo.png';
 
 import TestimonialsCarousel from '@/components/TestimonialsCarousel';
 
 const fadeInUp = { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } };
 const stagger = { animate: { transition: { staggerChildren: 0.12 } } };
-const allPartners = [partner1, partner2, partner3, partner4, partner1, partner2, partner3, partner4];
+const allPartners = [partner2, partner4, partner2, partner4, partner2, partner4, partner2, partner4];
 
 /* ── Asymmetric blob decoration ─────────────────── */
 function BlobHero({ className }: { className?: string }) {

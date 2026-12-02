@@ -17,12 +17,6 @@ const testimonials = [
     initial: "V"
   },
   {
-    quote: "The organization is cultivating digital skills among rural children and youth with community-driven approach which is both timely and impactful",
-    name: "Himabindu Allaka",
-    role: "IITH",
-    initial: "H"
-  },
-  {
     quote: "HAIFOS is building not just digital skills, but trust and long-term capacity in rural communities of India.",
     name: "Rahul Yaduka",
     role: "Researchers SOAS, London",

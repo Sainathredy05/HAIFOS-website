@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import aiWebinarImg from '@/images/AI awareness webinar/Copy of Copy of Brown Doodle Open Closed Landscape Poster (1).jpg';
-import smartVillageImg from '@/images/Smart Village/WhatsApp Image 2024-06-24 at 18.29.37_0c85f4eb.jpg';
 import bhagalpurImg from '@/images/Bhagalpur_Seminar/WhatsApp Image 2024-10-18 at 18.31.22.jpeg';
 
 const updates = [
@@ -16,15 +15,6 @@ const updates = [
     title: 'AI Revolution Awareness Webinar in Bihar',
     description: "Conducted an online mentorship program highlighting AI's transformative impact on rural society.",
     image: aiWebinarImg,
-    isReport: false,
-  },
-  {
-    id: 'smart-village-study',
-    type: 'RESEARCH',
-    date: 'March 2024',
-    title: 'Smart Village Study Program',
-    description: 'The Suzuki Innovation Center research initiative to examine rural challenges. HAIFOS served as a key partner.',
-    image: smartVillageImg,
     isReport: false,
   },
   {

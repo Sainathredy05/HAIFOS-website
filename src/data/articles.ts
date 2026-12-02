@@ -16,17 +16,6 @@ import webinarImg1 from '@/images/AI awareness webinar/Copy of Copy of Brown Doo
 import webinarImg2 from '@/images/AI awareness webinar/Image 2.jpg';
 import webinarImg3 from '@/images/AI awareness webinar/Image 3.jpg';
 
-// ── Smart Village ──
-import svImg1 from '@/images/Smart Village/IMG-20240624-WA0020.jpg';
-import svImg2 from '@/images/Smart Village/IMG-20240624-WA0021.jpg';
-import svImg3 from '@/images/Smart Village/IMG-20240624-WA0022.jpg';
-import svImg4 from '@/images/Smart Village/IMG-20240624-WA0023.jpg';
-import svImg5 from '@/images/Smart Village/IMG-20240624-WA0024.jpg';
-import svImg6 from '@/images/Smart Village/IMG-20240624-WA0025.jpg';
-import svImg7 from '@/images/Smart Village/IMG-20240624-WA0026.jpg';
-import svImg8 from '@/images/Smart Village/IMG-20240624-WA0027.jpg';
-import svImg9 from '@/images/Smart Village/WhatsApp Image 2024-06-24 at 18.29.37_0c85f4eb.jpg';
-
 // ── Bhagalpur Seminar ──
 import bhagImg1 from '@/images/Bhagalpur_Seminar/WhatsApp Image 2024-10-18 at 18.29.30.jpeg';
 import bhagImg2 from '@/images/Bhagalpur_Seminar/WhatsApp Image 2024-10-18 at 18.31.21.jpeg';
@@ -36,7 +25,6 @@ import bhagImg5 from '@/images/Bhagalpur_Seminar/WhatsApp Image 2024-10-18 at 19
 
 // ── Cover images ──
 import aiWebinarCover from '@/images/AI awareness webinar/Copy of Copy of Brown Doodle Open Closed Landscape Poster (1).jpg';
-import smartVillageCover from '@/images/Smart Village/WhatsApp Image 2024-06-24 at 18.29.37_0c85f4eb.jpg';
 import bhagalpurCover from '@/images/Bhagalpur_Seminar/WhatsApp Image 2024-10-18 at 18.31.22.jpeg';
 import samarCover from '@/images/AIworkshopwithSAMAR/IMG_20250720_132603.jpg';
 
@@ -80,19 +68,6 @@ export const articles: Article[] = [
     partner: 'Bihar Youth Network Organization',
     coverImage: aiWebinarCover,
     localImages: [webinarImg1, webinarImg2, webinarImg3],
-    isReport: false,
-  },
-  {
-    id: 'smart-village-study',
-    type: 'RESEARCH',
-    date: 'March 2024',
-    title: 'Smart Village Study Program',
-    description: 'The Suzuki Innovation Center launched a research initiative titled the Smart Village Study Program to examine rural challenges in India. HAIFOS served as a key partner in Bihar, conducting field research across rural areas. The team collected and analyzed primary data of Bihar. We had also analyzed the data collected by Suzuki in other states as well and produced a research paper titled \u201cRural Challenges of India: Learning from Japan.\u201d The program ran from March 2024 to 2025.',
-    location: 'Bihar / India',
-    organizer: 'HAIFOS',
-    partner: 'Suzuki Innovation Center',
-    coverImage: smartVillageCover,
-    localImages: [svImg1, svImg2, svImg3, svImg4, svImg5, svImg6, svImg7, svImg8, svImg9],
     isReport: false,
   },
   {

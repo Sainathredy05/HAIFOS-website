@@ -28,19 +28,6 @@ import aiSamar8 from '@/images/AIworkshopwithSAMAR/IMG_20250720_132603.jpg';
 import aiSamar9 from '@/images/AIworkshopwithSAMAR/IMG_20250720_132729.jpg';
 
 /* ─── 3. Field Visits ─── */
-// Smart Village
-import sv1 from '@/images/Smart Village/IMG-20240624-WA0020.jpg';
-import sv2 from '@/images/Smart Village/IMG-20240624-WA0021.jpg';
-import sv3 from '@/images/Smart Village/IMG-20240624-WA0022.jpg';
-import sv4 from '@/images/Smart Village/IMG-20240624-WA0023.jpg';
-import sv5 from '@/images/Smart Village/IMG-20240624-WA0024.jpg';
-import sv6 from '@/images/Smart Village/IMG-20240624-WA0025.jpg';
-import sv7 from '@/images/Smart Village/IMG-20240624-WA0026.jpg';
-import sv8 from '@/images/Smart Village/IMG-20240624-WA0027.jpg';
-import sv9 from '@/images/Smart Village/IMG-20240624-WA0028.jpg';
-import sv10 from '@/images/Smart Village/IMG-20240624-WA0029.jpg';
-import sv11 from '@/images/Smart Village/IMG-20240624-WA0030.jpg';
-import sv12 from '@/images/Smart Village/WhatsApp Image 2024-06-24 at 18.29.37_0c85f4eb.jpg';
 // ZPHS Yeddumailaram (School)
 import school1 from '@/images/School/IMG-20240220-WA0059.jpg';
 import school2 from '@/images/School/IMG_20231125_180155.jpg';
@@ -99,18 +86,6 @@ const imageDB: Record<string, { img: any, tag: string }[]> = {
     { img: aiSamar9, tag: 'AI workshop with SAMAR' },
   ],
   'Field Visits': [
-    { img: sv1, tag: 'Smart Village study Program with SIC' },
-    { img: sv2, tag: 'Smart Village study Program with SIC' },
-    { img: sv3, tag: 'Smart Village study Program with SIC' },
-    { img: sv4, tag: 'Smart Village study Program with SIC' },
-    { img: sv5, tag: 'Smart Village study Program with SIC' },
-    { img: sv6, tag: 'Smart Village study Program with SIC' },
-    { img: sv7, tag: 'Smart Village study Program with SIC' },
-    { img: sv8, tag: 'Smart Village study Program with SIC' },
-    { img: sv9, tag: 'Smart Village study Program with SIC' },
-    { img: sv10, tag: 'Smart Village study Program with SIC' },
-    { img: sv11, tag: 'Smart Village study Program with SIC' },
-    { img: sv12, tag: 'Smart Village study Program with SIC' },
     { img: school1, tag: 'ZPHS Yeddumailaram' },
     { img: school2, tag: 'ZPHS Yeddumailaram' },
     { img: school3, tag: 'ZPHS Yeddumailaram' },

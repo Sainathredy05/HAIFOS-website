@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 import HeroImg from '@/images/Entitlement/IMG-20251221-WA0014.jpg';
 import researchImg from '@/images/Research and Advocacy/Copy of IMG-20231014-WA0039.jpg';
-import digitalImg from '@/images/Research and Advocacy/Copy of IMG-20240312-WA0015 (1).jpg';
+import digitalImg from '@/images/Digital literacy_Workshop/IMG_20250621_162252.jpg';
 import communityImg from '@/images/Community_Digital Learning Center/IMG-20260211-WA0008.jpg';
 import schoolImg from '@/images/School/IMG_20231125_180155.jpg';
 import aiImg from '@/images/AIworkshopwithSAMAR/IMG_20250720_130952.jpg';

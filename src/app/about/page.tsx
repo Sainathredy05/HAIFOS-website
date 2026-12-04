@@ -19,6 +19,7 @@ import team9 from '@/images/Team picture/Abhinaya.jpg';
 
 const fadeIn = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.8, ease: "easeOut" as const } };
 
+// Leadership & advisory team
 const teamMembers = [
   { name: 'Arvind Kumar', role: 'Founder and CEO', img: team1, linkedin: 'https://www.linkedin.com/in/arvind-kumar-y-2b0993164/' },
   { name: 'Naresh Rathod', role: 'Chief Operating Officer', img: team2, linkedin: 'https://www.linkedin.com/in/naresh-rathod-6007171a7/' },

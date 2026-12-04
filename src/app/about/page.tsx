@@ -27,7 +27,7 @@ const teamMembers = [
   { name: 'Amisha', role: 'Managing Director', img: team5, linkedin: 'https://www.linkedin.com/in/amisha-mishra-81ba54217' },
   { name: 'Vishnupriya', role: 'R & D Head', img: team6, linkedin: 'https://www.linkedin.com/in/priyavishnutamada' },
   { name: 'Abhishek Kumar', role: 'Regional Manager', img: team7, linkedin: 'https://www.linkedin.com/in/abhikr7277/' },
-  { name: 'Sainath Reddy Akkala', role: 'Member, Cybersecurity Advisory Board', img: team8, linkedin: 'https://www.linkedin.com/in/sainathreddyakkala/' },
+  { name: 'Sainath Reddy Akkala', role: 'Cybersecurity Advisor', img: team8, linkedin: 'https://www.linkedin.com/in/sainathreddyakkala/' },
   { name: 'Abhinaya Chowdary', role: 'Web and Media Associate', img: team9, linkedin: 'https://www.linkedin.com/in/takkelapati-abhinaya-chowdary/' },
 ];
 
